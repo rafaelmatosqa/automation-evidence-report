@@ -1,0 +1,16 @@
+dependencies {
+    testImplementation project(':evidence-report-core')
+    testImplementation project(':evidence-report-restassured')
+    testImplementation project(':evidence-report-testng')
+    testImplementation project(':evidence-report-junit')
+    testImplementation 'org.testng:testng:7.10.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'io.rest-assured:rest-assured:5.4.0'
+    testImplementation 'org.hamcrest:hamcrest:2.2'
+}
+
+test {
+    useTestNG() {
+        listeners << 'br.com.empresa.evidence.testng.EvidenceTestNgListener'
+    }
+}

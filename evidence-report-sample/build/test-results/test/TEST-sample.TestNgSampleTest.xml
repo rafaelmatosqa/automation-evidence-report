@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="sample.TestNgSampleTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-05-28T01:20:43.441Z" hostname="LAPTOP-JJMLJ2BJ" time="0.014">
+  <properties/>
+  <testcase name="dadoPayload_quandoExecutarJornada_entaoRegistrarEvidencias" classname="sample.TestNgSampleTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

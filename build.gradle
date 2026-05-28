@@ -1,0 +1,43 @@
+import org.gradle.api.credentials.HttpHeaderCredentials
+import org.gradle.authentication.http.HttpHeaderAuthentication
+
+plugins {
+    id 'java-library'
+}
+
+allprojects {
+    group = 'br.com.empresa.quality'
+    version = System.getenv('CI_COMMIT_TAG') ?: '1.0.0-SNAPSHOT'
+
+    repositories { mavenCentral() }
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        withSourcesJar()
+    }
+
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+    publishing {
+        publications {
+            mavenJava(MavenPublication) { from components.java }
+        }
+        repositories {
+            maven {
+                name = 'GitLab'
+                url = uri("${System.getenv('CI_API_V4_URL')}/projects/${System.getenv('CI_PROJECT_ID')}/packages/maven")
+                credentials(HttpHeaderCredentials) {
+                    name = 'Job-Token'
+                    value = System.getenv('CI_JOB_TOKEN')
+                }
+                authentication { header(HttpHeaderAuthentication) }
+            }
+        }
+    }
+}

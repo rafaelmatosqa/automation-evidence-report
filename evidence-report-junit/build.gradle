@@ -1,0 +1,12 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    api project(':evidence-report-core')
+    compileOnly 'org.junit.jupiter:junit-jupiter-api:5.10.2'}
+
+test {
+    useJUnitPlatform()
+}
+

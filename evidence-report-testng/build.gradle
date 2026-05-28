@@ -1,0 +1,13 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    api project(':evidence-report-core')
+    compileOnly 'org.testng:testng:7.10.2'
+}
+
+test {
+    useTestNG()
+}
+

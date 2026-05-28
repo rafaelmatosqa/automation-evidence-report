@@ -1,0 +1,9 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    api project(':evidence-report-core')
+    compileOnly 'io.rest-assured:rest-assured:5.4.0'
+}
+

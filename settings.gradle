@@ -1,0 +1,8 @@
+rootProject.name = 'automation-evidence-report'
+
+include 'evidence-report-core'
+include 'evidence-report-restassured'
+include 'evidence-report-testng'
+include 'evidence-report-junit'
+include 'evidence-report-sample'
+

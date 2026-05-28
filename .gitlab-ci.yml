@@ -1,0 +1,76 @@
+stages:
+  - validate
+  - test
+  - build
+  - publish
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .gradle/
+    - build/
+    - "**/build/"
+
+before_script:
+  - chmod +x gradlew || true
+
+validate:
+  stage: validate
+  image: gradle:8.7.0-jdk17
+  script:
+    - gradle clean check --dry-run
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+
+test:
+  stage: test
+  image: gradle:8.7.0-jdk17
+  script:
+    - gradle test
+  artifacts:
+    when: always
+    paths:
+      - "**/build/reports/tests/"
+      - "**/build/test-results/"
+      - "**/target/extent-report/"
+    expire_in: 7 days
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+
+build:
+  stage: build
+  image: gradle:8.7.0-jdk17
+  script:
+    - gradle clean build
+  artifacts:
+    when: always
+    paths:
+      - "**/build/libs/*.jar"
+    expire_in: 7 days
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+
+publish-snapshot:
+  stage: publish
+  image: gradle:8.7.0-jdk17
+  script:
+    - gradle publish
+  needs: ["build"]
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+
+publish-release:
+  stage: publish
+  image: gradle:8.7.0-jdk17
+  script:
+    - gradle publish
+  needs: ["build"]
+  rules:
+    - if: '$CI_COMMIT_TAG'
